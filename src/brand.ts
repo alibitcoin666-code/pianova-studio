@@ -1,9 +1,8 @@
-// Pianova brand kit — derived from the character sheet (black / white / gray / amber)
+// PIANOVA brand kit — dark cinematic + gold (from the official character sheet)
 export const BRAND = {
-  name: 'Pianova',
-  handle: '@Pianovali',
-  slogan: 'پیانو را ساده یاد بگیر',
-  colors: {bg: '#F4EFEA', bg2: '#E9E1D9', ink: '#111111', white: '#FFFFFF', gray: '#B0ABA8', amber: '#D4820F', amberSoft: '#F6D9A6'},
-  fonts: {display: 'Lalezar', body: 'Vazirmatn'},
-  w: 1920, h: 1080, fps: 30,
+  name: 'PIANOVA', persian: 'پیانوا', handle: '@Pianovali',
+  tagline: 'تنها آموزش پیانوی یک‌دستی',
+  by: 'علی باغبانی · پیانیست تک‌دست',
+  colors: {bg: '#09090B', panel: '#16161B', gold: '#F5B83D', gold2: '#C98A12', cream: '#F6EFE3', ink: '#111114', board: '#1E2B26', board2: '#15201C', wood: '#7A4B25', gray: '#9A968F'},
+  w: 1920, h: 1080, fps: 30, transition: 15,
 };

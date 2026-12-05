@@ -1,14 +1,17 @@
+export type Pose = 'teach' | 'present' | 'cheer' | 'think' | 'wave';
+export type Trans = 'fade' | 'slide' | 'wipe' | 'flip' | 'clock';
 export type Scene = {
-  type: 'intro' | 'text' | 'keys' | 'outro';
+  type: 'title' | 'board' | 'keys' | 'quote' | 'outro';
   seconds: number;
   heading?: string;
-  bullets?: string[];
+  lines?: string[];        // board lines / quote text
   caption?: string;
-  highlight?: string[];
-  octaves?: number;
-  pose?: 'idle' | 'point' | 'wave' | 'cheer' | 'think' | 'present';
-  narration: string;   // Persian voice-over text for this clip
-  music?: string;      // background music mood note
-  sfx?: {at: number; what: string}[]; // seconds from scene start
+  sequence?: string[];     // keys: notes lit in order e.g. ["C2","G2"]
+  startOctave?: number; octaves?: number;
+  pose?: Pose;
+  transition?: Trans;
+  narration: string;       // Persian voice-over for this clip
+  music?: string;
+  sfx?: {at: number; what: string}[];
 };
 export type Lesson = {series: string; number: number; title: string; subtitle?: string; scenes: Scene[]};
