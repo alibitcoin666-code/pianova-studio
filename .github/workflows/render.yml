@@ -1,0 +1,22 @@
+name: Render lesson
+on:
+  workflow_dispatch:
+    inputs:
+      lesson: {description: 'lessons/lesson-01.json', default: 'lessons/lesson-01.json'}
+  push:
+    paths: ['lessons/**']
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm ci
+      - run: npx remotion browser ensure || true
+      - name: Render
+        run: |
+          L="${{ github.event.inputs.lesson }}"
+          if [ -z "$L" ]; then for f in lessons/*.json; do node scripts/render-lesson.mjs $f; node scripts/audio-prompts.mjs $f; done; else node scripts/render-lesson.mjs $L; node scripts/audio-prompts.mjs $L; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: videos, path: out/*.mp4 out/*.png out/*.md}
