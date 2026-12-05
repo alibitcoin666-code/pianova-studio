@@ -11,7 +11,7 @@ export const Keyboard: React.FC<{octaves?: number; startOctave?: number; sequenc
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const n = octaves * 7, kw = width / n, kh = kw * 4.6;
   const appear = spring({frame: f, fps, config: {damping: 16}});
-  const idx = (id: string) => sequence.indexOf(id);
+  const idx = (id: string) => sequence.findIndex((x) => x.split('+').includes(id));
   const state = (id: string) => {
     const i = idx(id); if (i < 0) return {on: false, age: 0};
     const t = f - startAt - i * stepFrames; return {on: t >= 0, age: t};

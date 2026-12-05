@@ -1,1 +1,23 @@
-{"name":"pianova-studio","private":true,"version":"1.0.0","scripts":{"studio":"remotion studio src/index.ts","render":"node scripts/render-lesson.mjs","audio":"node scripts/audio-prompts.mjs","new":"node scripts/new-lesson.mjs","mux":"sh scripts/mux.sh","check":"node scripts/check-lesson.mjs"},"dependencies":{"@remotion/bundler":"^4.0.548","@remotion/cli":"^4.0.548","@remotion/renderer":"^4.0.548","@remotion/transitions":"^4.0.548","@types/react":"^19.3.3","react":"^19.3.1","react-dom":"^19.3.1","remotion":"^4.0.548","typescript":"^7.0.2","vazirmatn":"^33.0.3"}}
+{
+ "name": "pianova-studio",
+ "private": true,
+ "version": "1.0.0",
+ "scripts": {
+  "studio": "remotion studio src/index.ts",
+  "make": "node scripts/make.mjs",
+  "mux": "sh scripts/mux.sh"
+ },
+ "dependencies": {
+  "@remotion/bundler": "^4.0.548",
+  "@remotion/cli": "^4.0.548",
+  "@remotion/renderer": "^4.0.548",
+  "@remotion/transitions": "^4.0.548",
+  "@types/react": "^19.3.3",
+  "react": "^19.3.1",
+  "react-dom": "^19.3.1",
+  "remotion": "^4.0.548",
+  "typescript": "^7.0.2",
+  "vazirmatn": "^33.0.3"
+ },
+ "type": "module"
+}
