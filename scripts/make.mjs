@@ -41,7 +41,10 @@ lesson.scenes.forEach((s, i) => {
   t += s.seconds - 0.5; // transitions overlap 15 frames
 });
 fs.writeFileSync(path.join(out, 'audio-prompts.md'), md);
-fs.writeFileSync(path.join(out, 'youtube.md'), `# عنوان\n${lesson.title} | ${lesson.series} درس ${lesson.number} | علی باغبانی\n\n# توضیحات\n${(lesson.youtube?.description) || lesson.scenes.map((s) => s.narration).slice(0, 2).join(' ')}\n\nتنها آموزش پیانوی یک‌دستی توسط علی باغبانی، پیانیست تک‌دست.\nONE HAND, ONE DREAM\n\n# تگ‌ها\n${(lesson.youtube?.tags || ['پیانو', 'آموزش پیانو', 'پیانو یک دست', 'one handed piano', 'left hand piano']).join(', ')}\n`);
+fs.writeFileSync(path.join(out, 'youtube.md'), `# عنوان\n${lesson.title} | ${lesson.series} درس ${lesson.number} | علی باغبانی\n\n# توضیحات\n${(lesson.youtube?.description) || lesson.scenes.map((s) => s.narration).slice(0, 2).join(' ')}\n\nتنها آموزش پیانوی یک‌دستی توسط علی باغبانی، پیانیست تک‌دست.\nONE HAND, ONE DREAM\n\n# فصل‌ها
+${(()=>{let c=0;return lesson.scenes.map((s,i)=>{const l=`${String(Math.floor(c/60)).padStart(2,'0')}:${String(Math.floor(c%60)).padStart(2,'0')} ${s.heading||s.caption||s.type}`;c+=s.seconds-0.5;return l}).join('\n')})()}
+
+# تگ‌ها\n${(lesson.youtube?.tags || ['پیانو', 'آموزش پیانو', 'پیانو یک دست', 'one handed piano', 'left hand piano']).join(', ')}\n`);
 
 // ---- render
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});

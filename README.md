@@ -12,3 +12,6 @@
 
 ## قالب‌های ثابت برند
 `src/brand.ts` (رنگ، فونت، شعار)، `Character.tsx` (پوزهای idle/point/wave/cheer/think/present)، `Keyboard.tsx`، `Typo.tsx`، صحنه‌های intro/text/keys/outro و Thumbnail.
+
+## ایجنت‌ها (Hark / Muse)
+SKILL.md دستور کامل، HARK_PROMPT.md و MUSE_PROMPT.md پرامپت اول، setup.sh نصب خودکار، scripts/voice.py نریشن جدا برای هر کلیپ، CHARACTER.md و TEMPLATES.md + reference/ برای شناخت شخصیت و قالب‌ها.
